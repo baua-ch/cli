@@ -111,6 +111,8 @@ test('parseCommand: help, version and refused arguments', () => {
 
   // Runtimes with a default start command need none.
   assertEquals(parseCommand(['deploy', 'dist', '--runtime', 'node@24']).kind, 'deploy');
+  // baua takes Node.js 26 uploads (node@26).
+  assertEquals(parseCommand(['deploy', 'dist', '--runtime', 'node@26']).kind, 'deploy');
 });
 
 test('consoleUrl: default and trailing slashes', () => {
