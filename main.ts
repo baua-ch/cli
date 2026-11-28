@@ -4,7 +4,7 @@
  * `baua logs` prints an app's log lines and `baua errors` the exceptions it reported through OpenTelemetry; `baua env pull` writes an app's
  * environment variables to a .env file and `baua run` starts a local command with them; `baua debug` restarts a preview with the
  * debugger and connects a local debugger to it, `baua tunnel` only connects (https://console.baua.ch/docs/cli).
- * Runs on Node.js 24 and Deno 2 without dependencies; packs with the system `tar`.
+ * Runs on Node.js 24 or later and Deno 2 without dependencies; packs with the system `tar`.
  *
  * @module
  */
@@ -20,11 +20,11 @@ import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 /** Kept equal to jsr.json's version (a unit test checks it). */
-export const VERSION = '0.5.0';
+export const VERSION = '0.5.1';
 
 export const DEFAULT_URL = 'https://console.baua.ch';
 
-export const RUNTIMES: readonly string[] = ['node@22', 'node@24', 'deno@2', 'dotnet@8', 'dotnet@9', 'dotnet@10', 'binary', 'static'];
+export const RUNTIMES: readonly string[] = ['node@22', 'node@24', 'node@26', 'deno@2', 'dotnet@8', 'dotnet@9', 'dotnet@10', 'binary', 'static'];
 
 export const POLL_MS = 2000;
 
